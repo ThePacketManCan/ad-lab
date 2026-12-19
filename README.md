@@ -30,6 +30,9 @@ A hands-on enterprise Active Directory lab built with **Windows Server 2025** on
 ### 2. Active Directory Domain Services (AD DS)
 - Installed the **AD DS** server role.
 - Promoted `DC-01` to a Domain Controller, creating the new forest and domain **`ad.corp.lab`**.
+<img width="509" height="443" alt="Screenshot 2026-12-18 153758" src="https://github.com/user-attachments/assets/5d568b11-8d44-4466-b212-ce60f0d3f0ee" />
+<img width="514" height="448" alt="Screenshot 2026-12-18 153538" src="https://github.com/user-attachments/assets/fd517940-0ba5-4d70-9345-3d9a68283c55" />
+<img width="510" height="443" alt="Screenshot 2026-12-18 153352" src="https://github.com/user-attachments/assets/f5237957-bc2f-4756-9a8c-77cc3e2e5afc" />
 
 ### 3. DNS Configuration
 - Verified auto-created **Forward Lookup Zones**:
