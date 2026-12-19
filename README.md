@@ -1,9 +1,9 @@
 # Active Directory Home Lab (`ad.corp.lab`)
 
 A hands-on enterprise Active Directory lab built with **Windows Server 2025** on **Oracle VirtualBox**, documenting core identity, DNS, DHCP, and network segmentation fundamentals.
-
-> **Project Status:** In Progress — Core AD DS & DNS complete; DHCP, OUs, and client onboarding next.
-
+```
+ Project Status: In Progress — Core AD DS & DNS complete; DHCP, OUs, and client onboarding next.
+```
 ---
 
 ## Architecture & Environment
