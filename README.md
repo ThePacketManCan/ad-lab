@@ -1,1 +1,54 @@
-# ad-lab
+# Active Directory Home Lab (`ad.corp.lab`)
+
+A hands-on enterprise Active Directory lab built with **Windows Server 2025** on **Oracle VirtualBox**, documenting core identity, DNS, DHCP, and network segmentation fundamentals.
+
+> **Project Status:** In Progress — Core AD DS & DNS complete; DHCP, OUs, and client onboarding next.
+
+---
+
+## Architecture & Environment
+
+| Component | Details |
+| :--- | :--- |
+| **Hypervisor** | Oracle VirtualBox |
+| **Domain Controller** | `DC-01` (Windows Server 2025) |
+| **Domain / Forest** | `ad.corp.lab` |
+| **Network Mode** | Isolated lab (offline — no external internet access yet) |
+| **Subnet** | `192.168.10.0/24` |
+| **DC Static IP** | `192.168.10.10` |
+| **Default Gateway / Current Forwarder** | `192.168.10.1` |
+
+---
+
+## Completed Milestones
+
+### 1. Virtual Machine & Base Configuration
+- Deployed **Windows Server 2025** (`DC-01`) inside Oracle VirtualBox.
+- Configured a static IPv4 address (`192.168.10.10/24`) on the server interface.
+- Kept the lab intentionally isolated (offline) while building out core Active Directory services.
+
+### 2. Active Directory Domain Services (AD DS)
+- Installed the **AD DS** server role.
+- Promoted `DC-01` to a Domain Controller, creating the new forest and domain **`ad.corp.lab`**.
+
+### 3. DNS Configuration
+- Verified auto-created **Forward Lookup Zones**:
+  - `ad.corp.lab`
+  - `_msdcs.ad.corp.lab`
+- Created the **IPv4 Reverse Lookup Zone**:
+  - **Zone Name:** `10.168.192.in-addr.arpa`
+  - **Type:** Active Directory-Integrated Primary
+  - **Status:** Running
+- **DNS Forwarders Note:** `192.168.10.1` currently displays `<Unable to resolve>` because `DC-01` is intentionally offline. Internal domain resolution operates independently; external forwarders (`8.8.8.8` / `1.1.1.1`) will be configured once internet access is added.
+
+---
+
+## Verification Steps
+
+```powershell
+# Verify forward lookup
+nslookup dc-01.ad.corp.lab
+
+# Verify reverse lookup
+nslookup 192.168.10.10
+```
