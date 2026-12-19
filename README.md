@@ -55,3 +55,21 @@ nslookup dc-01.ad.corp.lab
 # Verify reverse lookup
 nslookup 192.168.10.10
 ```
+---
+
+## Planned Organizational Unit (OU) Structure
+
+To keep administration clean and mirror a realistic enterprise layout, `ad.corp.lab` will use the following tiered OU hierarchy:
+
+```text
+ad.corp.lab
+├── _Admins              # Tiered admin accounts (separate from daily-driver users)
+├── _ServiceAccounts     # Non-interactive service and application accounts
+├── Departments
+│   ├── IT
+│   ├── HR
+│   ├── Finance
+│   └── Sales
+├── Workstations         # Domain-joined Windows 10/11 client computers
+├── Servers              # Member servers (file servers, app servers, etc.)
+└── Disabled_Objects     # Offboarded users and decommissioned devices
