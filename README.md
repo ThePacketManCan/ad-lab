@@ -54,8 +54,35 @@ nslookup dc-01.ad.corp.lab
 
 # Verify reverse lookup
 nslookup 192.168.10.10
+
+```
+### 4. DHCP Server Configuration
+- Disabled VirtualBox's built-in DHCP server for the lab network to prevent rogue leases and ensure clients pull DNS from `DC-01`.
+- Installed the **DHCP Server** role on `DC-01` and completed post-deployment authorization in Active Directory.
+- Created and activated the **`Lab Clients`** IPv4 scope:
+
+| Scope Setting | Configured Value |
+| :--- | :--- |
+| **Scope Name** | `Lab Clients` |
+| **Address Pool** | `192.168.10.100` – `192.168.10.200` |
+| **Subnet Mask** | `255.255.255.0` (`/24`) |
+| **Lease Duration** | 8 days (default) |
+| **Router (Option 003)** | `192.168.10.1` |
+| **Parent Domain (Option 015)** | `ad.corp.lab` |
+| **DNS Server (Option 006)** | `192.168.10.10` |
+| **State** | Active |
+
+## Verification Steps
+```
+# Verify forward and reverse DNS lookup
+nslookup -type=A dc-01.ad.corp.lab
+nslookup 192.168.10.10
+
+# Verify active DHCP scope
+Get-DhcpServerv4Scope
 ```
 ---
+
 
 ## Planned Organizational Unit (OU) Structure
 
@@ -73,3 +100,4 @@ ad.corp.lab
 ├── Workstations         # Domain-joined Windows 10/11 client computers
 ├── Servers              # Member servers (file servers, app servers, etc.)
 └── Disabled_Objects     # Offboarded users and decommissioned devices
+```
